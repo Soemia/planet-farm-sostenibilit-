@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Meta tag essenziali per charset, viewport responsive e descrizione SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Planet Farms - Report di sostenibilità e impatto ambientale. Agricoltura verticale innovativa con risparmio del 95% di acqua e 93% di suolo.">
+    
+    <title>Planet Farms | Sostenibilità e Report</title>
+    
+    <!-- Google Font Inter per tipografia moderna e leggibile -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome per le icone delle card attività -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Foglio di stile principale -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ============================================================
+         HEADER - Barra di navigazione fissa
+         Position fixed per rimanere visibile durante lo scroll.
+         Contiene logo e navigazione principale con menu hamburger per mobile.
+    ============================================================ -->
+    <header class="header" id="header">
+        <div class="header__container">
+            <!-- Logo con emoji e nome azienda -->
+            <a href="#" class="header__logo" aria-label="Planet Farms - Torna alla homepage">
+                <span class="header__logo-icon">🌱</span>
+                <span class="header__logo-text">Planet Farms</span>
+            </a>
+            
+            <!-- Pulsante hamburger per navigazione mobile.
+                 aria-expanded comunica lo stato aperto/chiuso agli screen reader -->
+            <button class="header__hamburger" 
+                    id="hamburgerBtn" 
+                    aria-label="Apri menu di navigazione" 
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+            </button>
+            
+            <!-- Navigazione principale con link di ancoraggio alle sezioni -->
+            <nav class="header__nav" id="mainNav" aria-label="Navigazione principale">
+                <ul class="header__nav-list">
+                    <li><a href="#attivita" class="header__nav-link">Attività</a></li>
+                    <li><a href="#report" class="header__nav-link">Report</a></li>
+                    <li><a href="#contatti" class="header__nav-link">Contatti</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         MAIN - Contenuto principale della pagina
+    ============================================================ -->
+    <main>
+        <!-- ============================================================
+             HERO SECTION - Sezione di apertura a tutta larghezza
+             Presenta il messaggio principale dell'azienda con call-to-action.
+             Sfondo con gradiente CSS come fallback per immagine hero.
+        ============================================================ -->
+        <section class="hero" aria-label="Introduzione Planet Farms">
+            <div class="hero__overlay"></div>
+            <div class="hero__content">
+                <h1 class="hero__title">Planet Farms: agricoltura sostenibile per il futuro</h1>
+                <p class="hero__subtitle">Innovazione verticale, impatto orizzontale: coltiviamo il futuro con risparmio di acqua, suolo e fertilizzanti</p>
+                <div class="hero__buttons">
+                    <!-- Due CTA: una primaria per i report, una secondaria per le attività -->
+                    <a href="#report" class="btn btn--primary">Scarica i report</a>
+                    <a href="#attivita" class="btn btn--secondary">Scopri le attività</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SEZIONE ATTIVITÀ - Le 4 aree di intervento sostenibile
+             Griglia di card statiche che presentano i pilastri dell'azienda.
+             Ogni card ha classe .card per attivare le animazioni con Intersection Observer.
+        ============================================================ -->
+        <section class="activities" id="attivita" aria-label="Aree di intervento sostenibile">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-header__title">Le nostre attività sostenibili</h2>
+                    <p class="section-header__subtitle">Quattro pilastri per un'agricoltura che rispetta il pianeta</p>
+                </div>
+                
+                <div class="activities__grid">
+                    <!-- Card 1: Agricoltura verticale -->
+                    <article class="card" aria-label="Agricoltura verticale">
+                        <div class="card__icon">
+                            <i class="fas fa-seedling" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card__title">Agricoltura verticale</h3>
+                        <p class="card__description">
+                            Coltivazione in verticale, in ambienti protetti e controllati, 
+                            vicino ai centri urbani. Riduzione drastica dell'impatto ambientale 
+                            grazie a tecnologie innovative e cicli produttivi ottimizzati.
+                        </p>
+                    </article>
+                    
+                    <!-- Card 2: Risparmio idrico e del suolo -->
+                    <article class="card" aria-label="Risparmio idrico e del suolo">
+                        <div class="card__icon">
+                            <i class="fas fa-tint" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card__title">Risparmio idrico e del suolo</h3>
+                        <p class="card__description">
+                            Risparmio del <strong>95% di acqua</strong> e del <strong>93% di suolo</strong> 
+                            rispetto all'agricoltura tradizionale. Un modello che riduce al minimo 
+                            il consumo di risorse naturali preziose.
+                        </p>
+                    </article>
+                    
+                    <!-- Card 3: Assenza di pesticidi -->
+                    <article class="card" aria-label="Assenza di pesticidi e chimica">
+                        <div class="card__icon">
+                            <i class="fas fa-flask" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card__title">Assenza di pesticidi</h3>
+                        <p class="card__description">
+                            L'ambiente protetto consente di coltivare senza l'uso di pesticidi, 
+                            erbicidi o fertilizzanti chimici. Riduzione del <strong>96% di fertilizzanti</strong> 
+                            rispetto ai metodi convenzionali.
+                        </p>
+                    </article>
+                    
+                    <!-- Card 4: Energia rinnovabile -->
+                    <article class="card" aria-label="Energia rinnovabile">
+                        <div class="card__icon">
+                            <i class="fas fa-solar-panel" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card__title">Energia rinnovabile</h3>
+                        <p class="card__description">
+                            Stabilimenti alimentati da energie rinnovabili, inclusi impianti 
+                            fotovoltaici di ultima generazione. L'obiettivo è raggiungere 
+                            la piena autosufficienza energetica entro il 2027.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SEZIONE REPORT - Download dei report di sostenibilità
+             Il contenuto delle card viene generato dinamicamente da main.js
+             a partire dai dati in data.js (data-driven rendering).
+             I filtri permettono di visualizzare report per categoria.
+        ============================================================ -->
+        <section class="reports" id="report" aria-label="Report di sostenibilità scaricabili">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-header__title">I nostri report di sostenibilità</h2>
+                    <p class="section-header__subtitle">Trasparenza e rendicontazione: i numeri del nostro impegno</p>
+                </div>
+                
+                <!-- Barra filtri per categoria report -->
+                <div class="reports__filters" role="group" aria-label="Filtra report per categoria">
+                    <button class="filter-btn active" data-filter="all">Tutti</button>
+                    <button class="filter-btn" data-filter="annuale">Annuali</button>
+                    <button class="filter-btn" data-filter="esg">ESG</button>
+                    <button class="filter-btn" data-filter="strategico">Strategici</button>
+                </div>
+                
+                <!-- Contenitore dove le card dei report vengono iniettate da JS -->
+                <div id="reportGrid" class="reports__grid" aria-live="polite">
+                    <!-- Le card vengono generate dinamicamente da main.js -->
+                </div>
+                
+                <!-- Contatore download totali (aggiornato da localStorage) -->
+                <div class="reports__counter" aria-label="Statistiche download">
+                    <p class="reports__counter-text">
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        Download totali dalla tua sessione: <span id="totalDownloads">0</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+         FOOTER - Informazioni aziendali, link utili e contatti
+         Layout a 3 colonne con grid, responsive su mobile.
+    ============================================================ -->
+    <footer class="footer" id="contatti">
+        <div class="container">
+            <div class="footer__grid">
+                <!-- Colonna 1: Info azienda -->
+                <div class="footer__col">
+                    <h4 class="footer__title">Planet Farms</h4>
+                    <p class="footer__text">
+                        Società Benefit e B Corp certificata. Pionieri dell'agricoltura 
+                        verticale in Italia, coltiviamo il futuro con innovazione e 
+                        rispetto per il pianeta.
+                    </p>
+                </div>
+                
+                <!-- Colonna 2: Link utili -->
+                <div class="footer__col">
+                    <h4 class="footer__title">Link utili</h4>
+                    <ul class="footer__links">
+                        <li><a href="https://www.planetfarms.ag" target="_blank" rel="noopener noreferrer">Sito ufficiale</a></li>
+                        <li><a href="https://www.bcorporation.net/find-a-b-corp/company/planet-farms-holding-spa/" target="_blank" rel="noopener noreferrer">Certificazione B Corp</a></li>
+                        <li><a href="#report">Report di sostenibilità</a></li>
+                        <li><a href="#attivita">Le nostre attività</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Colonna 3: Contatti -->
+                <div class="footer__col">
+                    <h4 class="footer__title">Contatti</h4>
+                    <ul class="footer__contacts">
+                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Milano, Italia</li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> info@planetfarms.ag</li>
+                        <li><i class="fas fa-globe" aria-hidden="true"></i> www.planetfarms.ag</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Barra di copyright -->
+            <div class="footer__bottom">
+                <p>&copy; 2024 Planet Farms. Tutti i diritti riservati. | Progetto didattico – Facoltà di Informatica per le Aziende Digitali</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         SCRIPT - Caricamento moduli JavaScript
+         Uso di type="module" per abilitare import/export ES6.
+         main.js importerà data.js come dipendenza.
+    ============================================================ -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

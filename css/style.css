@@ -1,0 +1,971 @@
+/**
+ * ============================================================
+ * FOGLIO DI STILE GLOBALE - Planet Farms Sostenibilità
+ * ============================================================
+ * 
+ * Architettura CSS:
+ * 1. Variabili CSS (Design System)
+ * 2. Reset e base
+ * 3. Utilities e tipografia
+ * 4. Header e navigazione
+ * 5. Hero section
+ * 6. Sezione Attività (card grid)
+ * 7. Sezione Report (card dinamiche + filtri)
+ * 8. Footer
+ * 9. Animazioni e keyframes
+ * 10. Media queries (responsive)
+ * 
+ * Metodologia: BEM-like (Block__Element--Modifier)
+ * Approccio: Mobile-first (stili base = mobile, media queries per schermi più grandi)
+ */
+
+/* ============================================================
+   1. DESIGN SYSTEM - Variabili CSS
+   Definite su :root per essere accessibili globalmente.
+   Centralizzare i valori facilita la manutenzione e la coerenza visiva.
+   La palette è ispirata alla natura per riflettere l'impegno green.
+   ============================================================ */
+:root {
+    /* Palette colori primari - tonalità verdi per identità green */
+    --primary-green: #2e7d32;
+    --primary-dark: #1b5e20;
+    --primary-light: #4caf50;
+    --accent-yellow: #f9a825;
+    --light-green: #e8f5e9;
+    
+    /* Colori neutri e di sfondo */
+    --gray-light: #f5f7f5;
+    --gray-medium: #e0e0e0;
+    --white: #ffffff;
+    
+    /* Colori testo - verdi scuri per coerenza con il tema */
+    --text-dark: #1e2a1e;
+    --text-muted: #5a6a5a;
+    --text-light: #ffffff;
+    
+    /* Tipografia */
+    --font-primary: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+    --font-size-base: 1rem;
+    --font-size-sm: 0.875rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 2.5rem;
+
+    /* Spaziature */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    
+    /* Ombre - per dare profondità alle card */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-hover: 0 12px 32px rgba(46, 125, 50, 0.15);
+    
+    /* Bordi e raggi */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 50%;
+    
+    /* Transizioni - durate coerenti per tutta l'interfaccia */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Altezza header per calcoli di offset */
+    --header-height: 70px;
+}
+
+/* ============================================================
+   2. RESET E BASE
+   Reset minimale per uniformare il comportamento cross-browser.
+   Box-sizing border-box semplifica il calcolo delle dimensioni.
+   ============================================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* Scroll fluido nativo come fallback per browser senza JS */
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--white);
+    /* Padding-top per compensare l'header fisso */
+    padding-top: var(--header-height);
+    overflow-x: hidden;
+}
+
+/* Reset link */
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+/* Reset liste */
+ul, ol {
+    list-style: none;
+}
+
+/* Immagini responsive per default */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ============================================================
+   3. UTILITIES E TIPOGRAFIA
+   Classi riutilizzabili per container e intestazioni sezione.
+   ============================================================ */
+
+/* Container principale - limita la larghezza e centra il contenuto */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* Intestazione sezione - pattern riutilizzato in attività e report */
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.section-header__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.section-header__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   4. HEADER E NAVIGAZIONE
+   Header fisso con z-index alto per rimanere sopra tutto il contenuto.
+   Sfondo bianco con ombra sottile per separazione visiva.
+   ============================================================ */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--white);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    transition: box-shadow var(--transition-normal);
+}
+
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* Logo con icona e testo */
+.header__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--primary-green);
+}
+
+.header__logo-icon {
+    font-size: 1.8rem;
+}
+
+/* Navigazione desktop */
+.header__nav-list {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.header__nav-link {
+    font-weight: 500;
+    color: var(--text-dark);
+    padding: var(--spacing-xs) 0;
+    position: relative;
+}
+
+/* Underline animato al hover sui link */
+.header__nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-green);
+    transition: width var(--transition-normal);
+}
+
+.header__nav-link:hover::after {
+    width: 100%;
+}
+
+.header__nav-link:hover {
+    color: var(--primary-green);
+}
+
+/* Hamburger menu - visibile solo su mobile */
+.header__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    z-index: 1001;
+}
+
+.header__hamburger-line {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-dark);
+    border-radius: 2px;
+    transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+/* ============================================================
+   5. HERO SECTION
+   Sezione di apertura a tutta larghezza con sfondo gradiente.
+   Uso un gradiente CSS come fallback per l'immagine di sfondo,
+   garantendo un aspetto gradevole anche senza assets esterni.
+   ============================================================ */
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Gradiente multi-stop che simula un paesaggio naturale */
+    background: linear-gradient(
+        135deg,
+        #1b5e20 0%,
+        #2e7d32 25%,
+        #388e3c 50%,
+        #43a047 75%,
+        #66bb6a 100%
+    );
+    /* Se disponibile, usa l'immagine hero come sfondo */
+    background-image: url('../assets/img/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+/* Overlay semitrasparente per migliorare la leggibilità del testo */
+.hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(27, 94, 32, 0.85) 0%,
+        rgba(46, 125, 50, 0.75) 50%,
+        rgba(56, 142, 60, 0.7) 100%
+    );
+}
+
+/* Contenuto hero centrato sopra l'overlay */
+.hero__content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    max-width: 800px;
+}
+
+.hero__title {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.2;
+}
+
+.hero__subtitle {
+    font-size: var(--font-size-lg);
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.5;
+}
+
+/* Gruppo pulsanti hero */
+.hero__buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   PULSANTI - Componente riutilizzabile
+   Due varianti: primary (pieno) e secondary (outline)
+   ============================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.875rem 1.75rem;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.btn--primary {
+    background-color: var(--accent-yellow);
+    color: var(--text-dark);
+    border-color: var(--accent-yellow);
+}
+
+.btn--primary:hover {
+    background-color: #f57f17;
+    border-color: #f57f17;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn--secondary {
+    background-color: transparent;
+    color: var(--text-light);
+    border-color: var(--text-light);
+}
+
+.btn--secondary:hover {
+    background-color: var(--text-light);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn--download {
+    background-color: var(--primary-green);
+    color: var(--text-light);
+    padding: 0.625rem 1.25rem;
+    font-size: var(--font-size-sm);
+    border-color: var(--primary-green);
+}
+
+.btn--download:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================================
+   6. SEZIONE ATTIVITÀ
+   Griglia di 4 card con le aree di intervento.
+   Grid con auto-fit per adattarsi automaticamente allo spazio.
+   ============================================================ */
+.activities {
+    padding: var(--spacing-2xl) 0;
+    background-color: var(--gray-light);
+}
+
+/* Grid responsive: le card si adattano automaticamente.
+   auto-fit + minmax crea una griglia fluida senza media queries. */
+.activities__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* Card attività - stile e animazioni */
+.card {
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-xl);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    /* Stato iniziale per animazione Intersection Observer */
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Stato visibile: attivato da JS quando l'elemento entra nella viewport */
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+/* Effetto hover: leggero ingrandimento e ombra più pronunciata */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card__icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-green);
+    border-radius: var(--radius-full);
+    font-size: 1.75rem;
+    color: var(--primary-green);
+    transition: background-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.card:hover .card__icon {
+    background-color: var(--primary-green);
+    color: var(--text-light);
+    transform: scale(1.1);
+}
+
+.card__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.card__description {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* ============================================================
+   7. SEZIONE REPORT
+   Card generate dinamicamente + sistema di filtri.
+   ============================================================ */
+.reports {
+    padding: var(--spacing-2xl) 0;
+    background-color: var(--white);
+}
+
+/* Barra filtri - gruppo di pulsanti per filtrare i report per categoria */
+.reports__filters {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.5rem 1.25rem;
+    background-color: var(--gray-light);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-primary);
+}
+
+.filter-btn:hover {
+    border-color: var(--primary-green);
+    color: var(--primary-green);
+}
+
+/* Stato attivo del filtro */
+.filter-btn.active {
+    background-color: var(--primary-green);
+    color: var(--text-light);
+    border-color: var(--primary-green);
+}
+
+/* Griglia report - stessa logica auto-fit delle card attività */
+.reports__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* Card report - generata dinamicamente da JS */
+.report-card {
+    background-color: var(--white);
+    border: 1px solid var(--gray-medium);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+    /* Stato iniziale per animazione */
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.report-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.report-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary-green);
+}
+
+/* Header della card report - anno e categoria */
+.report-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.report-card__year {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Badge categoria con colori diversi per tipo */
+.report-card__category {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.report-card__category--annuale {
+    background-color: var(--light-green);
+    color: var(--primary-dark);
+}
+
+.report-card__category--esg {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+
+.report-card__category--strategico {
+    background-color: #fff3e0;
+    color: #e65100;
+}
+
+.report-card__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.report-card__description {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+/* Mini-metriche ambientali dentro le card report */
+.report-card__metrics {
+    display: flex;
+    justify-content: space-around;
+    padding: var(--spacing-sm) 0;
+    border-top: 1px solid var(--gray-medium);
+    border-bottom: 1px solid var(--gray-medium);
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.metric i {
+    color: var(--primary-green);
+    font-size: 1rem;
+}
+
+.metric__value {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.metric__label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Footer della card report - dimensione file e pulsante download */
+.report-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--spacing-xs);
+}
+
+.report-card__size {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.report-card__size i {
+    color: #c62828;
+}
+
+/* Badge contatore download per singolo report */
+.report-card__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background-color: var(--accent-yellow);
+    color: var(--text-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: var(--radius-full);
+}
+
+/* Contatore download totale sotto la griglia */
+.reports__counter {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-md);
+    background-color: var(--light-green);
+    border-radius: var(--radius-sm);
+}
+
+.reports__counter-text {
+    font-size: var(--font-size-sm);
+    color: var(--primary-dark);
+    font-weight: 500;
+}
+
+.reports__counter-text i {
+    margin-right: var(--spacing-xs);
+}
+
+#totalDownloads {
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+    color: var(--primary-green);
+}
+
+/* ============================================================
+   8. FOOTER
+   Layout a 3 colonne con grid. Sfondo scuro per contrasto.
+   ============================================================ */
+.footer {
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    padding: var(--spacing-2xl) 0 var(--spacing-md);
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.footer__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--accent-yellow);
+}
+
+.footer__text {
+    font-size: var(--font-size-sm);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.footer__links li,
+.footer__contacts li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer__links a {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.8);
+    transition: color var(--transition-fast);
+}
+
+.footer__links a:hover {
+    color: var(--accent-yellow);
+}
+
+.footer__contacts li {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.footer__contacts i {
+    color: var(--accent-yellow);
+    width: 16px;
+}
+
+/* Barra copyright */
+.footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--spacing-md);
+    text-align: center;
+}
+
+.footer__bottom p {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============================================================
+   9. ANIMAZIONI E KEYFRAMES
+   Animazioni fluide per migliorare l'esperienza utente.
+   ============================================================ */
+
+/* Animazione fade-in dall'alto (usata per card con Intersection Observer) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animazione pulsante hero */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ============================================================
+   10. MEDIA QUERIES - Design Responsive
+   Approccio mobile-first: gli stili base sono per mobile,
+   le media queries aggiungono complessità per schermi più grandi.
+   
+   Breakpoints:
+   - < 768px: Mobile (stili base)
+   - 768px - 1024px: Tablet
+   - > 1024px: Desktop
+   ============================================================ */
+
+/* --- MOBILE (< 768px) --- */
+@media (max-width: 767px) {
+    /* Mostra il pulsante hamburger su mobile */
+    .header__hamburger {
+        display: flex;
+    }
+    
+    /* Navigazione mobile: menu a tendina a schermo intero */
+    .header__nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        height: calc(100vh - var(--header-height));
+        background-color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* Nascosto di default, mostrato con classe .open */
+        transform: translateX(100%);
+        transition: transform var(--transition-normal);
+        z-index: 999;
+    }
+    
+    /* Menu aperto */
+    .header__nav.open {
+        transform: translateX(0);
+    }
+    
+    /* Link di navigazione in verticale su mobile */
+    .header__nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-xl);
+    }
+    
+    .header__nav-link {
+        font-size: var(--font-size-xl);
+    }
+    
+    /* Animazione hamburger -> X quando menu aperto */
+    .header__nav.open ~ .header__hamburger .header__hamburger-line:nth-child(1),
+    .header__hamburger[aria-expanded="true"] .header__hamburger-line:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+    }
+    
+    .header__nav.open ~ .header__hamburger .header__hamburger-line:nth-child(2),
+    .header__hamburger[aria-expanded="true"] .header__hamburger-line:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .header__nav.open ~ .header__hamburger .header__hamburger-line:nth-child(3),
+    .header__hamburger[aria-expanded="true"] .header__hamburger-line:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+    
+    /* Hero ridimensionato per mobile */
+    .hero {
+        min-height: 70vh;
+    }
+    
+    .hero__title {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .hero__subtitle {
+        font-size: var(--font-size-base);
+    }
+    
+    .hero__buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    /* Titoli sezione più piccoli su mobile */
+    .section-header__title {
+        font-size: var(--font-size-xl);
+    }
+    
+    /* Griglia report a colonna singola su mobile */
+    .reports__grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Filtri scrollabili su mobile */
+    .reports__filters {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: var(--spacing-xs);
+    }
+    
+    .filter-btn {
+        white-space: nowrap;
+    }
+    
+    /* Footer a colonna singola su mobile */
+    .footer__grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer__contacts li {
+        justify-content: center;
+    }
+}
+
+/* --- TABLET (768px - 1024px) --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .hero__title {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .activities__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .reports__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- DESKTOP (> 1024px) --- */
+@media (min-width: 1025px) {
+    .hero__title {
+        font-size: var(--font-size-3xl);
+    }
+    
+    .activities__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .reports__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============================================================
+   ACCESSIBILITÀ
+   Stili per ridurre le animazioni su preferenza utente
+   e migliorare la visibilità del focus.
+   ============================================================ */
+
+/* Rispetta la preferenza utente per animazioni ridotte */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .card,
+    .report-card {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Focus visibile per navigazione da tastiera */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent-yellow);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Skip link per screen reader (nascosto visivamente ma accessibile) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
